@@ -77,6 +77,8 @@
     (document.querySelector("dialog[open]") || document.body).appendChild(box); show(); $("[data-x]", box).focus();
   }
 
+  window.CCLightbox = lightbox;   // used by events.js
+
   /* ---------- detail sheet (dialog) ---------- */
   var sheet;
   function openSheet(urls, infoHtml, title) {

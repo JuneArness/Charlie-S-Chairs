@@ -41,5 +41,39 @@ window.CC = {
   furnitureTypes: ["Chair", "Sofa", "Loveseat", "Sectional", "Ottoman", "Dining set", "Headboard", "Bench", "Commercial seating", "Other"],
   budgetRanges: ["Not sure yet", "Under $500", "$500 – $1,000", "$1,000 – $2,500", "$2,500 – $5,000", "$5,000+"],
 
+  // EVENTS (Events page + the banner on the home page).
+  // Add a new event by copying one { ... } block. Dates are YYYY-MM-DD.
+  // An event moves to "Past events" automatically the day after its date.
+  // Photos are files in this folder: "event-mal-01.jpg" needs a matching
+  // "event-mal-01-sm.jpg" (smaller copy for phones).
+  events: [
+    {
+      title: "Material Activation Lab: Leather",
+      date: "2026-12-04",
+      time: "6–9 pm",
+      summary: "An evening of hands-on leatherwork: cutting, layering and piecing real hides and scraps into something new.",
+      // What Charles is doing at this event, in one line (leave blank to hide).
+      role: "",
+      tickets: [
+        { label: "publicthread.org", url: "https://www.publicthread.org" },
+        { label: "publicthreadlab.org", url: "https://www.publicthreadlab.org" }
+      ],
+      flyer: { src: "event-mal-flyer.jpg", alt: "Event flyer: Material Activation Lab, Leather. December 4th, 6 to 9 pm. Tickets on sale now at publicthread.org or publicthreadlab.org, printed over a mustard leather hide." },
+      photosTitle: "A leather ocean, piece by piece",
+      photosIntro: "A wall piece in progress: a deep-blue hide for the water, cognac and mustard leather for the sea floor, and suede sea turtles, starfish, a crab, seagrass and a school of fish.",
+      photos: [
+        { src: "event-mal-01.jpg", alt: "The full leather ocean scene laid out on a work table: fish, sea turtles, starfish, a crab, seagrass and rocks on a blue leather background" },
+        { src: "event-mal-02.jpg", alt: "Close-up of yellow leather fish with button eyes, green suede sea turtles and a red crab over cognac and mustard leather hills" },
+        { src: "event-mal-03.jpg", alt: "The left side of the scene: a blue fish, a school of small gray fish and a dark creature peeking out from gray leather rocks" },
+        { src: "event-mal-04.jpg", alt: "Right side of the scene: yellow and dark seagrass, three sea turtles and a starfish on a mustard leather dune" },
+        { src: "event-mal-05.jpg", alt: "A school of gray suede fish swimming above the cognac leather sea floor, with a red crab and seagrass" },
+        { src: "event-mal-06.jpg", alt: "Angled view of the whole piece showing the layered leather rocks and sea floor" },
+        { src: "event-mal-07.jpg", alt: "An early stage of the piece: just the blue water, two leather hills, dark seagrass and one sea turtle" },
+        { src: "event-mal-08.jpg", alt: "Close-up of the glossy cognac leather hill being placed on the blue background" },
+        { src: "event-mal-09.jpg", alt: "The finished scene photographed lengthwise from one end of the table" }
+      ]
+    }
+  ],
+
   developerCredit: "Website by SAP Development Solutions, LLC"
 };
