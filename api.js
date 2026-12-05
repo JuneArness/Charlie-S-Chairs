@@ -6,7 +6,7 @@ window.CCAPI = (function () {
   "use strict";
   var C = window.CC || {};
   var ready = !!(C.supabaseUrl && C.supabaseKey && window.supabase);
-  var sb = ready ? window.supabase.createClient(C.supabaseUrl, C.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
+  var sb = ready ? window.supabase.createClient(C.supabaseUrl, C.supabaseKey, { db: { schema: C.supabaseSchema || "charlies" }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
   var FRIENDLY = [
     [/invalid login credentials/i, "That email and password don’t match."],
     [/failed to fetch|networkerror|load failed/i, "Can’t reach the server right now. Check your connection and try again."],
@@ -62,11 +62,24 @@ window.CCAPI = (function () {
     ready: ready,
     rpc: rpc,
     site: function () { return ready ? once("get_site").catch(function () { return C.fallback; }) : Promise.resolve(C.fallback); },
-    list: function (what) { return ready ? once("list_" + what) : Promise.resolve([]); },
+    list: function (what) {
+      var db = ready ? once("list_" + what) : Promise.resolve([]);
+      if (what !== "products" || !(C.pieces || []).length) return db;
+      // Pieces listed in data.js show alongside the database ones, even before
+      // the site is connected. A database piece with the same title wins.
+      return db.catch(function () { return []; }).then(function (l) {
+        var have = l.map(function (p) { return String(p.title).toLowerCase(); });
+        return C.pieces.filter(function (p) { return p && p.title && p.status !== "draft" && have.indexOf(String(p.title).toLowerCase()) < 0; }).map(function (p) {
+          return { id: "local-" + (p.slug || p.title), title: p.title, category: p.category || "", sku: p.sku || "", description: p.description || "",
+            images: p.images || [], dimensions: p.dimensions || "", condition: p.condition || "", materials: p.materials || "", finish: p.finish || "",
+            price_cents: p.price == null || p.price === "" ? null : Math.round(Number(p.price) * 100), status: p.status || "available" };
+        }).concat(l);
+      });
+    },
     submitInquiry: function (data, folder) { return rpc("submit_inquiry", { p: data, p_upload_folder: folder || null }); },
     upload: upload,
     uuid: uuid,
-    media: function (path) { return ready && /^[a-z]+\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/.test(path || "") ? C.supabaseUrl + "/storage/v1/object/public/site-media/" + path : ""; },
+    media: function (path) { if (/^[a-z0-9-]+\.(jpg|jpeg|png|webp)$/.test(path || "")) return path; return ready && /^[a-z]+\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/.test(path || "") ? C.supabaseUrl + "/storage/v1/object/public/site-media/" + path : ""; },
     signedUrls: function (paths) {
       return sb.storage.from("inquiry-photos").createSignedUrls(paths, 3600).then(function (r) { if (r.error) throw wrap(r.error); return r.data; });
     },

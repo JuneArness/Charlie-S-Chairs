@@ -23,23 +23,23 @@ Nothing is made up: no reviews, prices, inventory, hours, timelines, delivery pr
 
 ## Put it online
 
-### 1. Supabase (database + photo storage), about 15 minutes
-Use **Charles’s own free Supabase account** (sign up at supabase.com with the business email) so the customer data belongs to the business.
-1. Create a new project named `charlies-chairs`. Save the database password somewhere safe.
-2. **SQL Editor → New query** → paste ALL of `supabase/migrations/0001_charlies_chairs.sql` → **Run**. (It also creates the two photo storage buckets.)
-3. **Authentication → Sign In / Providers**: turn **Allow new users to sign up** OFF. Only Charles needs a login.
-4. **Authentication → URL Configuration**: Site URL `https://junearness.github.io/charlies-chairs/admin.html`; add the same address under Redirect URLs.
-5. **Authentication → Users → Add user**: Charles’s email and a strong password; tick **Auto Confirm User**.
-6. **SQL Editor**: run `supabase/make-me-admin.sql` (with that email).
-7. **Project Settings → API Keys**: copy the **Project URL** and the **publishable** key into `data.js` (`supabaseUrl`, `supabaseKey`). Never use the secret / service_role key.
+### 1. Supabase (database + photo storage), about 10 minutes
+Charlie’s Chairs uses the **existing A MAE Zing Deals Supabase project**. Its tables live in their own **`charlies`** schema, so they never mix with A MAE Zing’s tables (both sites have a `products` table), and the setup script only changes permissions inside `charlies`. Tested: A MAE Zing’s tables, permissions, rules and photo bucket are identical before and after.
+
+1. Open the A MAE Zing Deals project at supabase.com.
+2. **SQL Editor → New query** → paste ALL of `supabase/migrations/0001_charlies_chairs.sql` → **Run**. (It also creates two photo buckets, `inquiry-photos` and `site-media`, separate from A MAE Zing’s `product-images`.)
+3. **Project Settings → Data API → Exposed schemas**: add **`charlies`** (keep `public` there too) → **Save**. Without this the site can’t reach its data.
+4. **Authentication → URL Configuration**: leave the Site URL alone. Under **Redirect URLs**, *add* `https://junearness.github.io/Charlie-S-Chairs/admin.html` (this lets Charles reset his password).
+5. **Authentication → Sign In / Providers**: **Allow new users to sign up** should already be OFF (A MAE Zing needs it off too). Leave it off.
+6. **Authentication → Users → Add user**: `parkscharles838@gmail.com` and a strong password; tick **Auto Confirm User**.
+7. **SQL Editor**: run `supabase/make-me-admin.sql`. It makes that login an admin of Charlie’s Chairs **only**. A MAE Zing admins don’t get into Charlie’s admin page, and Charles doesn’t get into A MAE Zing’s.
+8. **Project Settings → API Keys**: copy the **Project URL** and the **publishable** key into `data.js` (`supabaseUrl`, `supabaseKey`). Leave `supabaseSchema: "charlies"` as is. Never use the secret / service_role key.
 
 ### 2. GitHub Pages
-1. Create a public repository named exactly `charlies-chairs`.
-2. **Add file → Upload files**, select everything in this folder (Ctrl+A), drag in, **Commit changes**. There are no hidden files to worry about.
-3. **Settings → Pages → Deploy from a branch → main → / (root) → Save**.
-4. Open `https://junearness.github.io/charlies-chairs/` and press Ctrl+Shift+R.
-
-If the repository name is different, page addresses in the link previews and sitemap need updating (`SITE` in the page generator).
+The site lives in the existing repository **JuneArness/Charlie-S-Chairs**.
+1. Unzip the update, then **Add file → Upload files** in two batches: first every loose file, then the `supabase` folder. **Commit changes** right after each batch finishes loading (a long wait causes an HTTP 400).
+2. **Settings → Pages** should already say **Deploy from a branch → main → / (root)**.
+3. Open `https://junearness.github.io/Charlie-S-Chairs/` and press Ctrl+Shift+R.
 
 ## Confirm with Charles before launch
 

@@ -12,8 +12,11 @@
    the last one.
    ========================================================================== */
 window.CC = {
-  supabaseUrl: "",
-  supabaseKey: "",
+  supabaseUrl: "https://uyceuunvlrwvdahzlwre.supabase.co",
+  supabaseKey: "sb_publishable_oyHQ2MQly0QQA4zHfDdYTQ_dsaWc0Cc",
+  // Charlie's Chairs shares the A MAE Zing Deals Supabase project, so its data
+  // lives in its own "charlies" schema. Leave this as is.
+  supabaseSchema: "charlies",
 
   // The award-winning chair on the home page. Fill in "award" once Charles
   // confirms it, e.g. "Best in Show, 2024 Michigan Upholstery Expo".
@@ -72,6 +75,41 @@ window.CC = {
         { src: "event-mal-08.jpg", alt: "Close-up of the glossy cognac leather hill being placed on the blue background" },
         { src: "event-mal-09.jpg", alt: "The finished scene photographed lengthwise from one end of the table" }
       ]
+    }
+  ],
+
+  // PIECES FOR SALE listed straight from this file (Shop page + home page).
+  // They show even before the database is connected. Pieces added later in
+  // the Admin page appear alongside these.
+  // When one sells, change its status to "sold" (or "reserved" if on hold).
+  // Prices are in dollars. Photos are files in this folder; the first one is
+  // the thumbnail. Leave a field "" to hide it.
+  pieces: [
+    {
+      slug: "working-mans-chair",
+      title: "The Carhartt Working Man’s Chair",
+      category: "Chair",
+      price: 4350,
+      status: "available",
+      description: "Prize-winning piece. A flared-arm chair reworked with genuine Carhartt workwear: the bib of a pair of black overalls, buckled straps and all, runs up the inside back, the seat of the overalls covers the cushion, and the back pockets finish the outside back. A Carhartt pouch hangs from the arm. Framed with brass nailhead trim on a black reeded frame.",
+      materials: "Repurposed Carhartt workwear, brass nailhead trim",
+      dimensions: "",
+      condition: "",
+      finish: "Black",
+      images: ["shop-workingman-01.jpg", "shop-workingman-02.jpg", "shop-workingman-03.jpg", "shop-workingman-04.jpg", "shop-workingman-05.jpg"]
+    },
+    {
+      slug: "ocean-ottoman",
+      title: "Ocean-Themed Ottoman",
+      category: "Ottoman",
+      price: 485,
+      status: "available",
+      description: "A round ottoman covered in deep blue with a hand-cut undersea scene all the way around: a yellow fish and a blue fish with button eyes, a sea turtle, coral, seagrass, starfish on a cognac sea floor, and a rocky cave with a few sparkles inside. Built by Charles from the frame up (last photo).",
+      materials: "Leather and suede appliqué",
+      dimensions: "",
+      condition: "",
+      finish: "",
+      images: ["shop-ocean-01.jpg", "shop-ocean-02.jpg", "shop-ocean-03.jpg", "shop-ocean-04.jpg", "shop-ocean-05.jpg"]
     }
   ],
 
